@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Servicios - SISGINET{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Gestión de Servicios</h2>
+    <button class="btn btn-primary" onclick="openModal()">+ Nuevo Servicio</button>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Plan</th>
+                <th>Velocidad</th>
+                <th>Precio</th>
+                <th>IP</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for servicio in servicios %}
+            <tr>
+                <td>{{ servicio.id }}</td>
+                <td>{{ servicio.nombre }} {{ servicio.apellido }}</td>
+                <td>{{ servicio.plan }}</td>
+                <td>{{ servicio.velocidad }}</td>
+                <td>${{ "%.2f"|format(servicio.precio) }} MXN</td>
+                <td>{{ servicio.ip_asignada or 'N/A' }}</td>
+                <td>
+                    <span class="badge badge-{{ servicio.estado }}">
+                        {{ servicio.estado|upper }}
+                    </span>
+                </td>
+                <td>
+                    <button class="btn-icon btn-edit" onclick='editServicio({{ servicio|tojson }})' title="Editar">✏️</button>
+                    <button class="btn-icon btn-delete" onclick="deleteServicio({{ servicio.id }})" title="Eliminar">🗑️</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div id="servicioModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Nuevo Servicio</h3>
+            <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+        <form id="servicioForm">
+            <input type="hidden" id="servicioId">
+            
+            <div class="form-group">
+                <label for="cliente_id">Cliente *</label>
+                <select id="cliente_id" name="cliente_id" required>
+                    <option value="">Seleccione un cliente</option>
+                    {% for cliente in clientes %}
+                    <option value="{{ cliente.id }}">{{ cliente.nombre }} {{ cliente.apellido }} - {{ cliente.cedula }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="plan">Plan *</label>
+                    <select id="plan" name="plan" required>
+                        <option value="">Seleccione un plan</option>
+                        <option value="Básico">Básico</option>
+                        <option value="Estándar">Estándar</option>
+                        <option value="Premium">Premium</option>
+                        <option value="Empresarial">Empresarial</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="velocidad">Velocidad *</label>
+                    <select id="velocidad" name="velocidad" required>
+                        <option value="">Seleccione velocidad</option>
+                        <option value="10 Mbps">10 Mbps</option>
+                        <option value="20 Mbps">20 Mbps</option>
+                        <option value="50 Mbps">50 Mbps</option>
+                        <option value="100 Mbps">100 Mbps</option>
+                        <option value="200 Mbps">200 Mbps</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="precio">Precio (MXN) *</label>
+                    <input type="number" id="precio" name="precio" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="estado">Estado *</label>
+                    <select id="estado" name="estado" required>
+                        <option value="activo">Activo</option>
+                        <option value="suspendido">Suspendido</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="ip_asignada">IP Asignada</label>
+                <input type="text" id="ip_asignada" name="ip_asignada" placeholder="192.168.1.100">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fecha_instalacion">Fecha de Instalación</label>
+                    <input type="date" id="fecha_instalacion" name="fecha_instalacion">
+                </div>
+                
+                <div class="form-group">
+                    <label for="fecha_corte">Fecha de Corte</label>
+                    <input type="date" id="fecha_corte" name="fecha_corte">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="observaciones">Observaciones</label>
+                <textarea id="observaciones" name="observaciones" rows="3"></textarea>
+            </div>
+            
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/servicios.js') }}"></script>
+{% endblock %}

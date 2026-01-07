@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - SISGINET{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Panel de Control</h2>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+                <h3>{{ total_clientes }}</h3>
+                <p>Total Clientes</p>
+            </div>
+        </div>
+        
+        <div class="stat-card active">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+                <h3>{{ servicios_activos }}</h3>
+                <p>Servicios Activos</p>
+            </div>
+        </div>
+        
+        <div class="stat-card suspended">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-content">
+                <h3>{{ servicios_suspendidos }}</h3>
+                <p>Servicios Suspendidos</p>
+            </div>
+        </div>
+        
+        <div class="stat-card income">
+            <div class="stat-icon">💰</div>
+            <div class="stat-content">
+                <h3>${{ "%.2f"|format(ingresos_mensuales) }} MXN</h3>
+                <p>Ingresos Mensuales</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="quick-actions">
+        <h3>Acciones Rápidas</h3>
+        <div class="action-buttons">
+            <a href="{{ url_for('clientes') }}" class="btn btn-primary">Gestionar Clientes</a>
+            <a href="{{ url_for('servicios') }}" class="btn btn-secondary">Gestionar Servicios</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
